@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Provisional colours: the real palette and typography are designed in Milestone 2. */
+:root {
+  --background: #0f0c09;
+  --foreground: #efe6d8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* The 3D app never scrolls the page: no pull-to-refresh, no rubber-banding while playing. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Full-screen layer that owns touch gestures (so dragging the camera never scrolls the page). */
+.scene-root {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
